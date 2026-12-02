@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>NEET 2027 — Motion in a Plane (Proctored Mobile CBT)</title>
+<style>
+  :root {
+    --bg: #f2f4f7;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #dfe4ec;
+    --border-strong: #c5cedb;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-soft: #eff6ff;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --red: #b91c1c;
+    --red-soft: #fee2e2;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Prevent copy/selection during active exam */
+  body.exam-locked {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideNext {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slidePrev {
+    from { opacity: 0; transform: translateX(-18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes drawerUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes pulseRed {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.28); }
+    50% { box-shadow: 0 0 0 5px rgba(185, 28, 28, 0); }
+  }
+
+  .anim-up { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-next { animation: slideNext 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-prev { animation: slidePrev 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  /* Math & Vector Notation */
+  .vec {
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    font-weight: 600;
+  }
+  .vec::before {
+    content: "\2192";
+    position: absolute;
+    top: -0.62em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.72em;
+    font-style: normal;
+    line-height: 1;
+  }
+  .hat {
+    position: relative;
+    display: inline-block;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .hat::before {
+    content: "\02C6";
+    position: absolute;
+    top: -0.45em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9em;
+    line-height: 1;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 0.9em;
+    line-height: 1.15;
+  }
+  .frac .num {
+    border-bottom: 1.3px solid currentColor;
+    padding: 0 4px 2px;
+  }
+  .frac .den {
+    padding: 2px 4px 0;
+  }
+  .eq-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1rem;
+    overflow-x: auto;
+  }
+  .sqrt {
+    white-space: nowrap;
+  }
+  .radicand {
+    border-top: 1.2px solid currentColor;
+    padding: 0 2px;
+  }
+
+  /* Mobile Sticky Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .topbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .badge-neet {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 5px 7px;
+    border-radius: 7px;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+  }
+  .top-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .top-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-integrity.good { background: var(--green-soft); border-color: #86efac; color: var(--green); }
+  .pill-integrity.warn { background: var(--amber-soft); border-color: #fcd34d; color: var(--amber); }
+  .pill-integrity.bad  { background: var(--red-soft); border-color: #fca5a5; color: var(--red); animation: pulseRed 1.4s infinite; }
+  .pill-timer.low { background: var(--red-soft); border-color: #fca5a5; color: var(--red); animation: pulseRed 1.4s infinite; }
+
+  .grid-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.76rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .top-progress {
+    height: 3px;
+    background: #e2e8f0;
+    width: 100%;
+  }
+  .top-progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.84rem;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-success { background: var(--green); border-color: var(--green); color: #fff; }
+  .btn-purple { background: var(--purple-soft); border-color: #c4b5fd; color: var(--purple); }
+  .btn-danger { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* Start Screen */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 12px 36px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .start-head {
+    padding: 20px 18px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(to bottom, #ffffff, #f8fafc);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .start-head h1 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .start-head p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 14px 18px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .meta-cell b { display: block; font-size: 1.05rem; }
+  .meta-cell span { font-size: 0.74rem; color: var(--muted); }
+  .start-body {
+    padding: 18px;
+  }
+  .start-body h3 { margin: 0 0 10px; font-size: 0.95rem; }
+  .start-body ul {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--ink-2);
+  }
+  .start-body li { margin-bottom: 6px; }
+  .proctor-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #7f1d1d;
+    margin-bottom: 18px;
+  }
+  .proctor-box strong { display: block; margin-bottom: 4px; font-size: 0.85rem; }
+
+  /* Exam View (Mobile-first with fixed bottom dock) */
+  .exam-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 10px 12px calc(92px + env(safe-area-inset-bottom));
+  }
+  .sec-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .sec-strip::-webkit-scrollbar { display: none; }
+  .sec-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .sec-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .q-head {
+    padding: 12px 15px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-idx { font-weight: 800; font-size: 0.92rem; }
+  .q-sec-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .q-content {
+    padding: 16px 15px 18px;
+  }
+  .q-stem {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    min-height: 52px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .opt-btn:active { transform: scale(0.99); }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-2);
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Mobile Fixed Thumb Action Bar */
+  .bottom-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  }
+  .dock-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.85fr 0.85fr 0.9fr 1.4fr;
+    gap: 7px;
+  }
+  .dock-inner .btn {
+    padding: 11px 6px;
+    font-size: 0.78rem;
+  }
+
+  /* Slide-up Question Palette Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    z-index: 80;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer-sheet {
+    background: var(--surface);
+    width: 100%;
+    max-width: 760px;
+    border-radius: 18px 18px 0 0;
+    max-height: 84dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: drawerUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .drawer-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .drawer-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+  .leg-row { display: flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+  }
+  .st-unvis { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; }
+  .st-notans { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+  .st-ans { background: #15803d; border: 1px solid #15803d; color: #fff; }
+  .st-mark { background: #6d28d9; border: 1px solid #6d28d9; color: #fff; }
+  .st-markans { background: #6d28d9; border: 1px solid #6d28d9; color: #fff; position: relative; }
+  .st-markans::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+  }
+
+  .palette-grid {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .pal-btn {
+    height: 38px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pal-btn.current {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .drawer-foot {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  /* Modal / Anti-Cheat Alert */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 120;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.2s ease both;
+  }
+  .modal-head {
+    padding: 15px 18px;
+    font-weight: 800;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head.danger {
+    background: #fef2f2;
+    color: var(--red);
+    border-bottom-color: #fecaca;
+  }
+  .modal-body {
+    padding: 16px 18px;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+  }
+  .modal-foot {
+    padding: 12px 18px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .m-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .m-cell {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .m-cell b { display: block; font-size: 1.1rem; }
+  .m-cell span { font-size: 0.72rem; color: var(--muted); }
+
+  /* Results Dashboard */
+  .results-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 12px 48px;
+  }
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .ring-box {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 12px;
+  }
+  .ring-box svg { transform: rotate(-90deg); width: 140px; height: 140px; }
+  .ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-num { font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+  .ring-sub { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .kpi b { display: block; font-size: 1.18rem; }
+  .kpi span { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+  .integrity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .log-list {
+    margin-top: 10px;
+    max-height: 160px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    font-size: 0.78rem;
+  }
+  .log-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--ink-2);
+  }
+
+  .sec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .bar-row { margin-bottom: 12px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .f-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .f-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .rev-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .rev-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .s-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .sb-ok { background: var(--green-soft); color: var(--green); }
+  .sb-no { background: var(--red-soft); color: var(--red); }
+  .sb-sk { background: #f1f5f9; color: var(--muted); }
+  .rev-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .rev-opt {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+    display: flex;
+    gap: 8px;
+  }
+  .rev-opt.key-ans { background: var(--green-soft); border-color: #86efac; color: #14532d; font-weight: 600; }
+  .rev-opt.user-bad { background: var(--red-soft); border-color: #fca5a5; color: #7f1d1d; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+  <!-- TOP STICKY BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <div class="badge-neet">NEET</div>
+        <div style="min-width:0;">
+          <div class="top-title">Motion in a Plane (2027)</div>
+          <div id="topSubText" class="top-sub">60 Qs &bull; 240 Marks &bull; +4/&minus;1</div>
+        </div>
+      </div>
+
+      <div id="examTopPills" class="top-pills hidden">
+        <span id="integrityPill" class="pill pill-integrity good">Integrity 100%</span>
+        <span id="timerPill" class="pill pill-timer">90:00</span>
+        <button id="openPaletteBtn" class="grid-btn">Grid</button>
+      </div>
+    </div>
+    <div id="topProgressWrap" class="top-progress hidden">
+      <div id="topProgressFill" class="top-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- 1. START SCREEN -->
+  <section id="startScreen" class="container anim-up">
+    <div class="card">
+      <div class="start-head">
+        <span class="tag">Proctored Mobile CBT</span>
+        <h1>NEET 2027 — Motion in a Plane</h1>
+        <p>Final Chapter Mastery Paper &bull; Single-choice NEET practice with live anti-cheating monitor.</p>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-cell"><b>60</b><span>Questions</span></div>
+        <div class="meta-cell"><b>240</b><span>Max Marks (+4/&minus;1)</span></div>
+        <div class="meta-cell"><b>90 min</b><span>Duration</span></div>
+        <div class="meta-cell"><b>100%</b><span>Integrity Monitor</span></div>
+      </div>
+
+      <div class="start-body">
+        <h3>Exam Instructions</h3>
+        <ul>
+          <li>Use <i>g</i> = 10 m/s&sup2;, sin 37&deg; = 0.6, cos 37&deg; = 0.8 where required. Neglect air resistance.</li>
+          <li><strong>Answer Lock:</strong> Correct answers and scores stay completely hidden until final submission.</li>
+          <li>Tap <strong>Grid</strong> anytime to jump between questions or submit the test.</li>
+        </ul>
+
+        <div class="proctor-box">
+          <strong>Anti-Cheating Rules (Active During Test)</strong>
+          Switching browser tabs, opening another app, minimizing the screen, or pressing the phone's <b>Back</b> button will immediately reduce your <b>Integrity Score (&minus;10% per event)</b> and log a violation on your final scorecard. At <b>0% Integrity</b>, the exam auto-submits.
+        </div>
+
+        <button id="startBtn" class="btn btn-primary" style="width:100%; padding:14px; font-size:0.96rem;">
+          Start Proctored Exam &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MOBILE EXAM SCREEN -->
+  <main id="examScreen" class="exam-wrap hidden">
+    <div id="secStrip" class="sec-strip"></div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <span id="qIdxLabel" class="q-idx">Question 1 / 60</span>
+        <span id="qSecLabel" class="q-sec-pill">Section A</span>
+      </div>
+
+      <div id="qAnimBox" class="q-content">
+        <div id="qStem" class="q-stem"></div>
+        <div id="optsWrap" class="opts"></div>
+      </div>
+    </div>
+
+    <!-- Thumb-friendly Bottom Action Bar -->
+    <nav class="bottom-dock">
+      <div class="dock-inner">
+        <button id="prevBtn" class="btn">&larr; Prev</button>
+        <button id="clearBtn" class="btn">Clear</button>
+        <button id="markBtn" class="btn btn-purple">Mark</button>
+        <button id="nextBtn" class="btn btn-primary">Save &amp; Next &rarr;</button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- 3. SLIDE-UP PALETTE DRAWER -->
+  <div id="paletteDrawer" class="drawer-backdrop">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <strong id="drawerTitle">Question Palette (0/60 Answered)</strong>
+        <button id="closeDrawerBtn" class="btn" style="padding:6px 12px; font-size:0.78rem;">Close</button>
+      </div>
+      <div class="drawer-legend">
+        <div class="leg-row"><span class="dot st-ans" id="cAns">0</span> Answered</div>
+        <div class="leg-row"><span class="dot st-notans" id="cNotAns">0</span> Not Answered</div>
+        <div class="leg-row"><span class="dot st-unvis" id="cUnvis">60</span> Not Visited</div>
+        <div class="leg-row"><span class="dot st-mark" id="cMark">0</span> Marked</div>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="drawer-foot">
+        <button id="openSubmitBtn" class="btn btn-success" style="width:100%;">Submit Final Paper</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ANTI-CHEAT WARNING MODAL -->
+  <div id="cheatModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head danger">&#9888; Proctoring Violation Detected</div>
+      <div class="modal-body">
+        <p id="cheatReason" style="margin:0 0 10px; font-weight:600; color:var(--ink);"></p>
+        <p style="margin:0 0 12px;">Leaving the exam screen or navigating away is not permitted during this paper.</p>
+        <div class="m-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="m-cell"><b id="cheatIntScore" style="color:var(--red);">90%</b><span>Integrity Score</span></div>
+          <div class="m-cell"><b id="cheatCount">1</b><span>Total Violations</span></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="resumeExamBtn" class="btn btn-danger" style="width:100%;">Acknowledge &amp; Resume Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SUBMIT CONFIRMATION MODAL -->
+  <div id="submitModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">Submit Final Paper?</div>
+      <div class="modal-body">
+        Your responses will be locked and the official answer key &amp; integrity report will be displayed.
+        <div class="m-grid">
+          <div class="m-cell"><b id="mAns">0</b><span>Answered</span></div>
+          <div class="m-cell"><b id="mSkip">60</b><span>Unattempted</span></div>
+          <div class="m-cell"><b id="mMark">0</b><span>Marked</span></div>
+        </div>
+        <span id="mWarn" style="font-size:0.8rem; color:var(--amber); font-weight:600;"></span>
+      </div>
+      <div class="modal-foot">
+        <button id="cancelSubBtn" class="btn">Back</button>
+        <button id="confirmSubBtn" class="btn btn-success">Confirm Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. POST-EXAM RESULTS & INTEGRITY DASHBOARD -->
+  <section id="resultsScreen" class="results-wrap hidden anim-up">
+    <div class="hero-card">
+      <div class="ring-box">
+        <svg viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="58" fill="none" stroke="#e2e8f0" stroke-width="11"></circle>
+          <circle id="scoreRing" cx="70" cy="70" r="58" fill="none" stroke="#1d4ed8" stroke-width="11"
+            stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42"
+            style="transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);"></circle>
+        </svg>
+        <div class="ring-text">
+          <div id="resScore" class="ring-num">0</div>
+          <div class="ring-sub">out of 240</div>
+        </div>
+      </div>
+
+      <h2 style="margin:0 0 4px; font-size:1.18rem;">Motion in a Plane — Scorecard</h2>
+      <p id="resTime" style="margin:0; font-size:0.82rem; color:var(--muted);"></p>
+
+      <div class="kpi-row">
+        <div class="kpi"><b id="kCorr" style="color:var(--green);">0</b><span>Correct (+4)</span></div>
+        <div class="kpi"><b id="kWrong" style="color:var(--red);">0</b><span>Wrong (&minus;1)</span></div>
+        <div class="kpi"><b id="kSkip" style="color:var(--muted);">0</b><span>Unattempted</span></div>
+        <div class="kpi"><b id="kAcc" style="color:var(--primary);">0%</b><span>Accuracy</span></div>
+      </div>
+    </div>
+
+    <!-- Proctoring Integrity Report -->
+    <div class="integrity-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong style="font-size:0.95rem;">Proctoring &amp; Integrity Audit</strong>
+        <span id="finalIntBadge" class="pill pill-integrity good">100% Verified</span>
+      </div>
+      <p id="finalIntSummary" style="margin:6px 0 0; font-size:0.82rem; color:var(--muted);"></p>
+      <div id="violationLogList" class="log-list hidden"></div>
+    </div>
+
+    <!-- Section Breakdown -->
+    <div class="sec-card">
+      <strong style="display:block; margin-bottom:12px; font-size:0.95rem;">Section-Wise Performance</strong>
+      <div id="secBars"></div>
+    </div>
+
+    <!-- Answer Key Review -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:0.98rem;">Answer Key &amp; Review (60 Qs)</strong>
+      <button id="retakeBtn" class="btn btn-primary" style="padding:7px 12px; font-size:0.78rem;">Retake</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="f-chip active" data-f="all">All (60)</button>
+      <button class="f-chip" data-f="correct">Correct</button>
+      <button class="f-chip" data-f="wrong">Wrong</button>
+      <button class="f-chip" data-f="skip">Skipped</button>
+    </div>
+
+    <div id="reviewWrap"></div>
+  </section>
+
+<script>
+// Formatting helpers
+const v = (ch) => `<span class="vec">${ch}</span>`;
+const hat = (ch) => `<span class="hat">${ch}</span>`;
+const iHat = hat("i");
+const jHat = hat("j");
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const sq = (x) => `<span class="sqrt">&radic;<span class="radicand">${x}</span></span>`;
+const eq = (h) => `<div class="eq-box">${h}</div>`;
+
+const SECTIONS = [
+  { id: "A", name: "Sec A: Vectors", range: [1, 12] },
+  { id: "B", name: "Sec B: Kinematics", range: [13, 20] },
+  { id: "C", name: "Sec C: Relative", range: [21, 30] },
+  { id: "D", name: "Sec D: Projectile", range: [31, 54] },
+  { id: "E", name: "Sec E: Circular", range: [55, 60] }
+];
+
+const QUESTIONS = [
+  // Section A (1-12)
+  { id: 1, sec: "A", stem: `The magnitude of the vector 6${iHat} &minus; 8${jHat} is:`, opts: ["8", "12", "10", "14"], ans: "C" },
+  { id: 2, sec: "A", stem: `The unit vector along &minus;5${iHat} + 12${jHat} is:`, opts: [frac(`&minus;5${iHat} + 12${jHat}`, "13"), frac(`5${iHat} &minus; 12${jHat}`, "13"), frac(`&minus;5${iHat} + 12${jHat}`, "17"), `&minus;5${iHat} + 12${jHat}`], ans: "A" },
+  { id: 3, sec: "A", stem: `If ${v("A")} = 2${iHat} + 3${jHat} and ${v("B")} = ${iHat} &minus; 2${jHat}, then ${v("A")} &middot; ${v("B")} is:`, opts: ["4", "&minus;4", "8", "&minus;8"], ans: "B" },
+  { id: 4, sec: "A", stem: `The angle between ${iHat} + ${jHat} and ${iHat} &minus; ${jHat} is:`, opts: ["0&deg;", "45&deg;", "90&deg;", "180&deg;"], ans: "C" },
+  { id: 5, sec: "A", stem: `Two vectors, each of magnitude <i>A</i>, make an angle of 120&deg;. Their resultant has magnitude:`, opts: ["2<i>A</i>", `${sq("3")}<i>A</i>`, "<i>A</i>", "Zero"], ans: "C" },
+  { id: 6, sec: "A", stem: `Two mutually perpendicular vectors have magnitudes 5 and 12. The magnitude of their resultant is:`, opts: ["7", "17", "13", "60"], ans: "C" },
+  { id: 7, sec: "A", stem: `If ${v("A")} = 2${iHat} + 3${jHat} and ${v("B")} = 4${iHat} &minus; ${jHat}, then ${v("A")} &minus; ${v("B")} is:`, opts: [`6${iHat} + 2${jHat}`, `&minus;2${iHat} + 4${jHat}`, `2${iHat} &minus; 4${jHat}`, `4${iHat} + 2${jHat}`], ans: "B" },
+  { id: 8, sec: "A", stem: `The scalar projection of ${v("A")} = 3${iHat} + 4${jHat} on ${v("B")} = 4${iHat} is:`, opts: ["4", "5", "3", "12"], ans: "C" },
+  { id: 9, sec: "A", stem: `The vector projection of ${v("A")} = 3${iHat} + 4${jHat} on ${v("B")} = 4${iHat} is:`, opts: [`3${iHat}`, `4${iHat}`, `3${jHat}`, `4${jHat}`], ans: "A" },
+  { id: 10, sec: "A", stem: `The angle between ${iHat} + ${sq("3")}${jHat} and ${sq("3")}${iHat} + ${jHat} is:`, opts: ["30&deg;", "45&deg;", "60&deg;", "90&deg;"], ans: "A" },
+  { id: 11, sec: "A", stem: `If (${v("A")} + ${v("B")}) is perpendicular to (${v("A")} &minus; ${v("B")}), then:`, opts: [`|${v("A")}| = |${v("B")}|`, `${v("A")} = ${v("B")}`, `${v("A")} &middot; ${v("B")} = 0`, `|${v("A")}| = 2|${v("B")}|`], ans: "A" },
+  { id: 12, sec: "A", stem: `A vector of magnitude 10 makes an angle of 37&deg; with the positive x-axis. Its components are:`, opts: [`6${iHat} + 8${jHat}`, `8${iHat} + 6${jHat}`, `10${iHat} + 6${jHat}`, `8${iHat} &minus; 6${jHat}`], ans: "B" },
+
+  // Section B (13-20)
+  { id: 13, sec: "B", stem: `The position vector of a particle is ${eq(`${v("r")} = 3<i>t</i><sup>2</sup>${iHat} + 4<i>t</i>${jHat}`)}Its speed at <i>t</i> = 2 s is:`, opts: [`4${sq("5")} m/s`, `4${sq("7")} m/s`, `4${sq("10")} m/s`, "16 m/s"], ans: "C" },
+  { id: 14, sec: "B", stem: `A particle has position vector ${eq(`${v("r")} = (2<i>t</i><sup>2</sup> + 3<i>t</i>)${iHat} + (3<i>t</i><sup>2</sup> &minus; 4<i>t</i>)${jHat}`)}The magnitude of its acceleration is:`, opts: [`2${sq("13")} m/s&sup2;`, `2${sq("10")} m/s&sup2;`, "10 m/s&sup2;", `2${sq("5")} m/s&sup2;`], ans: "A" },
+  { id: 15, sec: "B", stem: `The velocity of a particle is 6${iHat} + 8${jHat} m/s. Its speed is:`, opts: ["8 m/s", "12 m/s", "10 m/s", "14 m/s"], ans: "C" },
+  { id: 16, sec: "B", stem: `A particle moves with constant speed in a plane. Which statement is necessarily correct?`, opts: ["Its velocity is constant.", "Its acceleration is always zero.", "Its velocity direction may change.", "Its displacement is always equal to the distance travelled."], ans: "C" },
+  { id: 17, sec: "B", stem: `Two particles have velocities ${eq(`${v("v")}<sub>A</sub> = 6${iHat} + 8${jHat}, &nbsp;&nbsp; ${v("v")}<sub>B</sub> = 2${iHat} &minus; 4${jHat}`)}The magnitude of velocity of A relative to B is:`, opts: [`4${sq("2")} m/s`, `4${sq("10")} m/s`, `8${sq("2")} m/s`, "12 m/s"], ans: "B" },
+  { id: 18, sec: "B", stem: `A particle has velocity ${v("v")} = 4<i>t</i>${iHat} + 3${jHat}. Its acceleration at <i>t</i> = 2 s is:`, opts: [`4${iHat} m/s&sup2;`, `3${jHat} m/s&sup2;`, `8${iHat} + 3${jHat} m/s&sup2;`, "Zero"], ans: "A" },
+  { id: 19, sec: "B", stem: `A particle moves with velocity 3${iHat} + 4${jHat} m/s for 5 seconds. Its displacement magnitude is:`, opts: ["15 m", "20 m", "25 m", "35 m"], ans: "C" },
+  { id: 20, sec: "B", stem: `A particle's velocity changes from 3${iHat} + 4${jHat} to &minus;3${iHat} + 4${jHat} m/s in 2 seconds. The magnitude of its average acceleration is:`, opts: ["3 m/s&sup2;", "4 m/s&sup2;", "6 m/s&sup2;", "8 m/s&sup2;"], ans: "A" },
+
+  // Section C (21-30)
+  { id: 21, sec: "C", stem: `A boat moves at 5 m/s in still water. A river flows at 3 m/s. If the boat is directed perpendicular to the river flow, its resultant speed relative to the ground is:`, opts: ["2 m/s", "4 m/s", `${sq("34")} m/s`, "8 m/s"], ans: "C" },
+  { id: 22, sec: "C", stem: `A river is 120 m wide. A boat moves perpendicular to the bank at 4 m/s relative to water, while the river flows at 3 m/s. The time taken to cross is:`, opts: ["20 s", "30 s", "40 s", "60 s"], ans: "B" },
+  { id: 23, sec: "C", stem: `For the situation in Q22, the downstream drift of the boat is:`, opts: ["60 m", "75 m", "90 m", "120 m"], ans: "C" },
+  { id: 24, sec: "C", stem: `A swimmer can swim at 13 m/s relative to water. The river flows at 5 m/s. To reach the point directly opposite, the swimmer must aim upstream at an angle &theta; with the perpendicular to the bank. Then sin &theta; is:`, opts: ["5/13", "12/13", "5/12", "13/5"], ans: "A" },
+  { id: 25, sec: "C", stem: `A swimmer can swim at 5 m/s in still water. The river flows at 3 m/s. If the swimmer aims so as to reach directly opposite, the speed of crossing the river is:`, opts: ["2 m/s", "3 m/s", "4 m/s", "5 m/s"], ans: "C" },
+  { id: 26, sec: "C", stem: `Rain falls vertically at 10 m/s. A person runs horizontally at 10 m/s. The apparent direction of rain with the vertical is:`, opts: ["30&deg;", "45&deg;", "60&deg;", "90&deg;"], ans: "B" },
+  { id: 27, sec: "C", stem: `Rain appears vertical to a person moving east at 10 m/s. If the actual rain velocity has a vertical downward component of 10 m/s, its horizontal component is:`, opts: ["Zero", "5 m/s east", "10 m/s east", "10 m/s west"], ans: "C" },
+  { id: 28, sec: "C", stem: `An aeroplane flies north at 200 km/h relative to air. Wind blows east at 150 km/h. Its speed relative to the ground is:`, opts: ["50 km/h", "250 km/h", "300 km/h", "350 km/h"], ans: "B" },
+  { id: 29, sec: "C", stem: `Two cars move in the same direction with speeds 25 m/s and 15 m/s. The speed of the faster car relative to the slower car is:`, opts: ["10 m/s", "20 m/s", "40 m/s", "50 m/s"], ans: "A" },
+  { id: 30, sec: "C", stem: `Two particles move at right angles to each other with speeds 6 m/s and 8 m/s. The magnitude of their relative velocity is:`, opts: ["2 m/s", "10 m/s", "14 m/s", "48 m/s"], ans: "B" },
+
+  // Section D (31-54)
+  { id: 31, sec: "D", stem: `A projectile is fired with speed 20 m/s at an angle of 30&deg; to the horizontal. Its time of flight is:`, opts: ["1 s", "2 s", "3 s", "4 s"], ans: "B" },
+  { id: 32, sec: "D", stem: `For the projectile in Q31, its maximum height is:`, opts: ["2.5 m", "5 m", "10 m", "20 m"], ans: "B" },
+  { id: 33, sec: "D", stem: `For the projectile in Q31, its horizontal range is:`, opts: [`10${sq("3")} m`, "20 m", `20${sq("3")} m`, "40 m"], ans: "C" },
+  { id: 34, sec: "D", stem: `A projectile is projected with speed 20 m/s at 45&deg;. Its horizontal range is:`, opts: ["20 m", "30 m", "40 m", "50 m"], ans: "C" },
+  { id: 35, sec: "D", stem: `A projectile is launched at 20 m/s at 30&deg;. Its vertical velocity after 1 second is:`, opts: ["0", "5 m/s upward", "10 m/s upward", "10 m/s downward"], ans: "A" },
+  { id: 36, sec: "D", stem: `A projectile is launched at 20 m/s at 60&deg;. Its maximum height is:`, opts: ["10 m", "15 m", "20 m", "30 m"], ans: "B" },
+  { id: 37, sec: "D", stem: `A projectile is fired with speed 20 m/s at 30&deg;. Its speed at the highest point is:`, opts: ["5 m/s", "10 m/s", `10${sq("3")} m/s`, "20 m/s"], ans: "C" },
+  { id: 38, sec: "D", stem: `For a projectile projected at angle &theta;, the ratio of maximum height <i>H</i> to horizontal range <i>R</i> is:`, opts: ["tan &theta;", frac("tan &theta;", "4"), "4 tan &theta;", frac("1", "4 tan &theta;")], ans: "B" },
+  { id: 39, sec: "D", stem: `A projectile reaches a maximum height <i>H</i>. The time taken to reach half its maximum height for the first time, divided by its total time of flight, is:`, opts: [frac(`1 &minus; 1/${sq("2")}`, "2"), frac("1", "2"), frac(`1 + 1/${sq("2")}`, "2"), frac("1", sq("2"))], ans: "A" },
+  { id: 40, sec: "D", stem: `A projectile is launched at 20 m/s at 60&deg;. Its vertical velocity after 1 second is:`, opts: ["0", `5${sq("3")} m/s upward`, `10${sq("3")} m/s upward`, `10${sq("3")} m/s downward`], ans: "B", note: "Marked B* in key" },
+  { id: 41, sec: "D", stem: `A projectile is launched at 40 m/s at 30&deg;. The horizontal distance travelled before reaching its highest point is:`, opts: [`20${sq("3")} m`, "40 m", `40${sq("3")} m`, "80 m"], ans: "C" },
+  { id: 42, sec: "D", stem: `At the highest point of projectile motion, the acceleration of the projectile is:`, opts: ["Zero", "Horizontal", "<i>g</i> upward", "<i>g</i> downward"], ans: "D" },
+  { id: 43, sec: "D", stem: `A projectile is launched with speed 20 m/s at 45&deg;. The radius of curvature of its path at the highest point is:`, opts: ["10 m", "20 m", "30 m", "40 m"], ans: "B" },
+  { id: 44, sec: "D", stem: `A projectile is launched at 20 m/s at 30&deg;. Its speed after 1 second is:`, opts: ["10 m/s", `10${sq("3")} m/s`, "15 m/s", "20 m/s"], ans: "B" },
+  { id: 45, sec: "D", stem: `A projectile is launched at 20 m/s at 30&deg;. Its horizontal velocity after 2 seconds is:`, opts: ["10 m/s", `10${sq("3")} m/s`, "20 m/s", "Zero"], ans: "B" },
+  { id: 46, sec: "D", stem: `A projectile is launched with speed <i>u</i> at angle &theta;. At what height above the point of projection will its kinetic energy become half its initial kinetic energy?`, opts: [frac("<i>u</i><sup>2</sup>", "2<i>g</i>"), frac("<i>u</i><sup>2</sup>", "4<i>g</i>"), frac("<i>u</i><sup>2</sup> sin<sup>2</sup>&theta;", "2<i>g</i>"), frac("<i>u</i><sup>2</sup> cos<sup>2</sup>&theta;", "2<i>g</i>")], ans: "B" },
+  { id: 47, sec: "D", stem: `A projectile is launched with speed <i>u</i> at angle &theta;. The time after launch when its velocity becomes perpendicular to its initial velocity is:`, opts: [frac("<i>u</i>", "<i>g</i> sin &theta;"), frac("<i>u</i>", "<i>g</i> cos &theta;"), frac("<i>u</i> sin &theta;", "<i>g</i>"), frac("<i>u</i> cos &theta;", "<i>g</i>")], ans: "A" },
+  { id: 48, sec: "D", stem: `A projectile is launched at 20 m/s at 30&deg;. Its radius of curvature at the instant of projection is:`, opts: ["20 m", `20${sq("3")} m`, `40${sq("3")} m`, frac(`80${sq("3")}`, "3") + " m"], ans: "D" },
+  { id: 49, sec: "D", stem: `A projectile has a range of 20 m when projected at 20 m/s. The possible angles of projection are:`, opts: ["15&deg; and 75&deg;", "30&deg; and 60&deg;", "45&deg; only", "15&deg; only"], ans: "A" },
+  { id: 50, sec: "D", stem: `A ball is projected horizontally from a height of 20 m with speed 10 m/s. Its horizontal range is:`, opts: ["10 m", "20 m", "30 m", "40 m"], ans: "B" },
+  { id: 51, sec: "D", stem: `A ball is projected horizontally from a height of 45 m with speed 20 m/s. The horizontal distance travelled before hitting the ground is:`, opts: ["30 m", "45 m", "60 m", "90 m"], ans: "C" },
+  { id: 52, sec: "D", stem: `A projectile is launched with speed 20 m/s at 30&deg;. At what time after projection will it be 5 m above its launch point for the first time?`, opts: [`1 &minus; ${frac("1", sq("2"))} s`, "1 s", `1 + ${frac("1", sq("2"))} s`, "2 s"], ans: "B" },
+  { id: 53, sec: "D", stem: `Two projectiles are launched from the same point with equal speeds at angles &theta; and 90&deg; &minus; &theta;. Their horizontal ranges are:`, opts: ["Always different", "Equal", "In the ratio tan &theta;", "In the ratio sin &theta;"], ans: "B" },
+  { id: 54, sec: "D", stem: `A projectile is launched at 30&deg; and lands at the same level. The ratio of its maximum height to its range is:`, opts: [`1 / (4${sq("3")})`, `${sq("3")} / 4`, `1 / ${sq("3")}`, sq("3")], ans: "A" },
+
+  // Section E (55-60)
+  { id: 55, sec: "E", stem: `A particle moves in a circle of radius 5 m with speed 10 m/s. Its centripetal acceleration is:`, opts: ["5 m/s&sup2;", "10 m/s&sup2;", "20 m/s&sup2;", "25 m/s&sup2;"], ans: "C" },
+  { id: 56, sec: "E", stem: `A particle completes one revolution in 2 seconds. Its angular speed is:`, opts: ["&pi;/2 rad/s", "&pi; rad/s", "2&pi; rad/s", "4&pi; rad/s"], ans: "B" },
+  { id: 57, sec: "E", stem: `A particle rotates with frequency 2 Hz in a circle of radius 5 m. Its centripetal acceleration is:`, opts: ["20&pi;&sup2; m/s&sup2;", "40&pi;&sup2; m/s&sup2;", "80&pi;&sup2; m/s&sup2;", "100&pi;&sup2; m/s&sup2;"], ans: "C" },
+  { id: 58, sec: "E", stem: `A particle moves uniformly in a circle with speed <i>v</i>. Its velocity direction changes by 60&deg; in 2 seconds. The magnitude of its average acceleration is:`, opts: ["<i>v</i>/2", "<i>v</i>", `${sq("3")}<i>v</i>/2`, "2<i>v</i>"], ans: "A" },
+  { id: 59, sec: "E", stem: `A particle completes three-fourths of a circular revolution of radius <i>r</i>. The ratio of distance travelled to the magnitude of displacement is:`, opts: [frac("3&pi;", `2${sq("2")}`), frac("&pi;", "2"), frac("3&pi;", "4"), frac("3&pi;", sq("2"))], ans: "A" },
+  { id: 60, sec: "E", stem: `A particle moves in a circle of radius 4 m with speed 6 m/s. Its tangential acceleration is 3 m/s&sup2;. The magnitude of its total acceleration at that instant is:`, opts: ["6 m/s&sup2;", "9 m/s&sup2;", `${sq("90")} m/s&sup2;`, "12 m/s&sup2;"], ans: "C" }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+
+let state = {};
+function resetState() {
+  state = {
+    active: false,
+    submitted: false,
+    idx: 0,
+    answers: Array(60).fill(null),
+    visited: Array(60).fill(false),
+    marked: Array(60).fill(false),
+    secLeft: 90 * 60,
+    timerId: null,
+    integrity: 100,
+    violations: [],
+    lastViolationTs: 0
+  };
+}
+resetState();
+
+// DOM
+const startScreen = document.getElementById("startScreen");
+const examScreen = document.getElementById("examScreen");
+const resultsScreen = document.getElementById("resultsScreen");
+const examTopPills = document.getElementById("examTopPills");
+const topProgressWrap = document.getElementById("topProgressWrap");
+const topProgressFill = document.getElementById("topProgressFill");
+const topSubText = document.getElementById("topSubText");
+const integrityPill = document.getElementById("integrityPill");
+const timerPill = document.getElementById("timerPill");
+const secStrip = document.getElementById("secStrip");
+const qIdxLabel = document.getElementById("qIdxLabel");
+const qSecLabel = document.getElementById("qSecLabel");
+const qAnimBox = document.getElementById("qAnimBox");
+const qStem = document.getElementById("qStem");
+const optsWrap = document.getElementById("optsWrap");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const clearBtn = document.getElementById("clearBtn");
+const markBtn = document.getElementById("markBtn");
+const paletteDrawer = document.getElementById("paletteDrawer");
+const paletteGrid = document.getElementById("paletteGrid");
+const cheatModal = document.getElementById("cheatModal");
+const submitModal = document.getElementById("submitModal");
+
+function initStaticUI() {
+  secStrip.innerHTML = SECTIONS.map(s =>
+    `<button class="sec-chip" data-sec="${s.id}">${s.name}</button>`
+  ).join("");
+
+  secStrip.querySelectorAll(".sec-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const s = SECTIONS.find(x => x.id === btn.dataset.sec);
+      goTo(s.range[0] - 1);
+    });
+  });
+
+  paletteGrid.innerHTML = QUESTIONS.map((q, i) =>
+    `<button class="pal-btn st-unvis" data-i="${i}">${q.id}</button>`
+  ).join("");
+
+  paletteGrid.querySelectorAll(".pal-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      paletteDrawer.classList.remove("open");
+      goTo(Number(btn.dataset.i));
+    });
+  });
+}
+
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function updateIntegrityBadge() {
+  integrityPill.textContent = `Integrity ${state.integrity}%`;
+  integrityPill.className = "pill pill-integrity";
+  if (state.integrity >= 80) integrityPill.classList.add("good");
+  else if (state.integrity >= 50) integrityPill.classList.add("warn");
+  else integrityPill.classList.add("bad");
+}
+
+function recordViolation(reason, penalty = 10) {
+  if (!state.active || state.submitted) return;
+  const now = Date.now();
+  if (now - state.lastViolationTs < 1500) return; // debounce blur + visibilitychange
+  state.lastViolationTs = now;
+
+  state.integrity = Math.max(0, state.integrity - penalty);
+  const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  state.violations.push({
+    reason,
+    penalty,
+    q: state.idx + 1,
+    time: stamp,
+    remaining: state.integrity
+  });
+
+  updateIntegrityBadge();
+
+  if (state.integrity <= 0) {
+    cheatModal.classList.remove("open");
+    submitExam(true);
+    return;
+  }
+
+  document.getElementById("cheatReason").textContent = `${reason} (−${penalty}% Integrity)`;
+  document.getElementById("cheatIntScore").textContent = `${state.integrity}%`;
+  document.getElementById("cheatCount").textContent = state.violations.length;
+  cheatModal.classList.add("open");
+}
+
+// Anti-cheat listeners
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    recordViolation("Tab / App switch detected", 10);
+  }
+});
+
+window.addEventListener("blur", () => {
+  if (state.active && !state.submitted) {
+    recordViolation("Window lost focus / Split-screen or notification switch", 10);
+  }
+});
+
+window.addEventListener("popstate", () => {
+  if (state.active && !state.submitted) {
+    history.pushState({ examGuard: true }, "");
+    recordViolation("Mobile Back button pressed during exam", 10);
+  }
+});
+
+document.addEventListener("copy", (e) => {
+  if (state.active && !state.submitted) {
+    e.preventDefault();
+    recordViolation("Copy attempt blocked", 5);
+  }
+});
+
+document.addEventListener("contextmenu", (e) => {
+  if (state.active && !state.submitted) {
+    e.preventDefault();
+  }
+});
+
+function startTimer() {
+  clearInterval(state.timerId);
+  timerPill.textContent = fmtTime(state.secLeft);
+  timerPill.classList.remove("low");
+  state.timerId = setInterval(() => {
+    state.secLeft--;
+    timerPill.textContent = fmtTime(state.secLeft);
+    if (state.secLeft <= 300) timerPill.classList.add("low");
+    if (state.secLeft <= 0) {
+      clearInterval(state.timerId);
+      submitExam(false);
+    }
+  }, 1000);
+}
+
+function renderQ(dir = "next") {
+  const i = state.idx;
+  const q = QUESTIONS[i];
+  state.visited[i] = true;
+
+  qAnimBox.classList.remove("anim-next", "anim-prev");
+  void qAnimBox.offsetWidth;
+  qAnimBox.classList.add(dir === "prev" ? "anim-prev" : "anim-next");
+
+  const sec = SECTIONS.find(s => s.id === q.sec);
+  qIdxLabel.textContent = `Question ${q.id} / 60`;
+  qSecLabel.textContent = sec.name;
+  topSubText.textContent = `Q${q.id}/60 • ${sec.name}`;
+
+  secStrip.querySelectorAll(".sec-chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.sec === q.sec);
+  });
+
+  qStem.innerHTML = q.stem;
+  const sel = state.answers[i];
+
+  optsWrap.innerHTML = q.opts.map((opt, idx) => {
+    const L = LETTERS[idx];
+    return `
+      <button type="button" class="opt-btn ${sel === L ? "selected" : ""}" data-l="${L}">
+        <span class="opt-letter">${L}</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  }).join("");
+
+  optsWrap.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.answers[i] = btn.dataset.l;
+      optsWrap.querySelectorAll(".opt-btn").forEach(b =>
+        b.classList.toggle("selected", b.dataset.l === state.answers[i])
+      );
+      updatePalette();
+    });
+  });
+
+  prevBtn.disabled = i === 0;
+  nextBtn.innerHTML = i === 59 ? "Finish &rarr;" : "Save &amp; Next &rarr;";
+  updatePalette();
+}
+
+function updatePalette() {
+  let ans = 0, notAns = 0, unvis = 0, mark = 0;
+
+  paletteGrid.querySelectorAll(".pal-btn").forEach((b, i) => {
+    b.className = "pal-btn";
+    const hasA = state.answers[i] !== null;
+    const isM = state.marked[i];
+    const isV = state.visited[i];
+
+    if (isM && hasA) { b.classList.add("st-markans"); mark++; ans++; }
+    else if (isM) { b.classList.add("st-mark"); mark++; }
+    else if (hasA) { b.classList.add("st-ans"); ans++; }
+    else if (isV) { b.classList.add("st-notans"); notAns++; }
+    else { b.classList.add("st-unvis"); unvis++; }
+
+    if (i === state.idx) b.classList.add("current");
+  });
+
+  document.getElementById("cAns").textContent = ans;
+  document.getElementById("cNotAns").textContent = notAns;
+  document.getElementById("cUnvis").textContent = unvis;
+  document.getElementById("cMark").textContent = mark;
+  document.getElementById("drawerTitle").textContent = `Question Palette (${ans}/60 Answered)`;
+  topProgressFill.style.width = `${(ans / 60) * 100}%`;
+}
+
+function goTo(newIdx) {
+  if (newIdx < 0 || newIdx > 59) return;
+  const dir = newIdx < state.idx ? "prev" : "next";
+  state.idx = newIdx;
+  renderQ(dir);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Navigation & Controls
+document.getElementById("startBtn").addEventListener("click", () => {
+  state.active = true;
+  document.body.classList.add("exam-locked");
+  history.pushState({ examGuard: true }, "");
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+
+  startScreen.classList.add("hidden");
+  examScreen.classList.remove("hidden");
+  examTopPills.classList.remove("hidden");
+  topProgressWrap.classList.remove("hidden");
+  updateIntegrityBadge();
+  renderQ("next");
+  startTimer();
+});
+
+prevBtn.addEventListener("click", () => goTo(state.idx - 1));
+nextBtn.addEventListener("click", () => {
+  if (state.idx < 59) goTo(state.idx + 1);
+  else openSubmitConfirm();
+});
+
+markBtn.addEventListener("click", () => {
+  state.marked[state.idx] = true;
+  if (state.idx < 59) goTo(state.idx + 1);
+  else updatePalette();
+});
+
+clearBtn.addEventListener("click", () => {
+  state.answers[state.idx] = null;
+  state.marked[state.idx] = false;
+  renderQ("next");
+});
+
+document.getElementById("openPaletteBtn").addEventListener("click", () => {
+  updatePalette();
+  paletteDrawer.classList.add("open");
+});
+document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+  paletteDrawer.classList.remove("open");
+});
+paletteDrawer.addEventListener("click", (e) => {
+  if (e.target === paletteDrawer) paletteDrawer.classList.remove("open");
+});
+
+document.getElementById("resumeExamBtn").addEventListener("click", () => {
+  cheatModal.classList.remove("open");
+});
+
+function openSubmitConfirm() {
+  paletteDrawer.classList.remove("open");
+  const ans = state.answers.filter(a => a !== null).length;
+  const skip = 60 - ans;
+  const mark = state.marked.filter(Boolean).length;
+  document.getElementById("mAns").textContent = ans;
+  document.getElementById("mSkip").textContent = skip;
+  document.getElementById("mMark").textContent = mark;
+  document.getElementById("mWarn").textContent =
+    skip > 0 ? `You still have ${skip} unattempted question(s).` : "All 60 questions attempted!";
+  submitModal.classList.add("open");
+}
+
+document.getElementById("openSubmitBtn").addEventListener("click", openSubmitConfirm);
+document.getElementById("cancelSubBtn").addEventListener("click", () => submitModal.classList.remove("open"));
+document.getElementById("confirmSubBtn").addEventListener("click", () => {
+  submitModal.classList.remove("open");
+  submitExam(false);
+});
+
+function submitExam(autoDisqualified = false) {
+  state.submitted = true;
+  state.active = false;
+  clearInterval(state.timerId);
+  document.body.classList.remove("exam-locked");
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+
+  examScreen.classList.add("hidden");
+  examTopPills.classList.add("hidden");
+  topProgressWrap.classList.add("hidden");
+  resultsScreen.classList.remove("hidden");
+  topSubText.textContent = "Final Scorecard & Answer Key";
+
+  let corr = 0, wrong = 0, skip = 0;
+  QUESTIONS.forEach((q, i) => {
+    const u = state.answers[i];
+    if (u === null) skip++;
+    else if (u === q.ans) corr++;
+    else wrong++;
+  });
+
+  const score = corr * 4 - wrong;
+  const att = corr + wrong;
+  const acc = att > 0 ? Math.round((corr / att) * 100) : 0;
+  const used = 90 * 60 - state.secLeft;
+
+  document.getElementById("resScore").textContent = score;
+  document.getElementById("kCorr").textContent = corr;
+  document.getElementById("kWrong").textContent = wrong;
+  document.getElementById("kSkip").textContent = skip;
+  document.getElementById("kAcc").textContent = `${acc}%`;
+  document.getElementById("resTime").textContent =
+    `Time: ${fmtTime(used)} / 90:00 • Attempted: ${att}/60`;
+
+  const ring = document.getElementById("scoreRing");
+  const circ = 2 * Math.PI * 58;
+  setTimeout(() => {
+    ring.style.strokeDashoffset = circ * (1 - Math.max(0, score) / 240);
+  }, 80);
+
+  // Integrity Audit Report
+  const intBadge = document.getElementById("finalIntBadge");
+  const intSum = document.getElementById("finalIntSummary");
+  const logWrap = document.getElementById("violationLogList");
+
+  intBadge.className = "pill pill-integrity";
+  if (state.integrity >= 90) {
+    intBadge.classList.add("good");
+    intBadge.textContent = `${state.integrity}% Verified Clean`;
+  } else if (state.integrity >= 50) {
+    intBadge.classList.add("warn");
+    intBadge.textContent = `${state.integrity}% Flagged`;
+  } else {
+    intBadge.classList.add("bad");
+    intBadge.textContent = `${state.integrity}% Compromised`;
+  }
+
+  if (state.violations.length === 0) {
+    intSum.textContent = "Zero tab switches, back presses, or copy attempts recorded.";
+    logWrap.classList.add("hidden");
+  } else {
+    intSum.textContent = autoDisqualified
+      ? `Exam auto-submitted because Integrity Score reached 0% (${state.violations.length} violations).`
+      : `${state.violations.length} proctoring violation(s) recorded during the test:`;
+    logWrap.classList.remove("hidden");
+    logWrap.innerHTML = state.violations.map(vItem => `
+      <div class="log-item">
+        <span><b>Q${vItem.q}</b> &bull; ${vItem.reason}</span>
+        <span style="color:var(--red); font-weight:700;">&minus;${vItem.penalty}% (${vItem.time})</span>
+      </div>
+    `).join("");
+  }
+
+  // Section Breakdown
+  const secBars = document.getElementById("secBars");
+  secBars.innerHTML = SECTIONS.map(s => {
+    const qs = QUESTIONS.filter(q => q.sec === s.id);
+    let sc = 0, sw = 0;
+    qs.forEach(q => {
+      const ua = state.answers[q.id - 1];
+      if (ua === q.ans) sc++;
+      else if (ua !== null) sw++;
+    });
+    const maxM = qs.length * 4;
+    const obtM = sc * 4 - sw;
+    const wPct = Math.max(0, Math.round((obtM / maxM) * 100));
+    return `
+      <div class="bar-row">
+        <div class="bar-lbl">
+          <span>${s.name} (${sc}/${qs.length})</span>
+          <span>${obtM}/${maxM}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:0%" data-w="${wPct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  setTimeout(() => {
+    secBars.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.w);
+  }, 100);
+
+  renderReview("all");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderReview(filter) {
+  const wrap = document.getElementById("reviewWrap");
+  const list = QUESTIONS.filter((q, i) => {
+    const u = state.answers[i];
+    if (filter === "correct") return u === q.ans;
+    if (filter === "wrong") return u !== null && u !== q.ans;
+    if (filter === "skip") return u === null;
+    return true;
+  });
+
+  if (!list.length) {
+    wrap.innerHTML = `<div class="rev-item" style="text-align:center; color:var(--muted);">No questions in this filter.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(q => {
+    const u = state.answers[q.id - 1];
+    const ok = u === q.ans;
+    const sk = u === null;
+    let badge = `<span class="s-badge sb-sk">Skipped (0)</span>`;
+    if (!sk && ok) badge = `<span class="s-badge sb-ok">Correct (+4)</span>`;
+    if (!sk && !ok) badge = `<span class="s-badge sb-no">Wrong (&minus;1) &bull; You: ${u}</span>`;
+
+    const noteHtml = q.note ? `<span style="font-size:0.72rem; color:var(--amber); font-weight:700;"> (${q.note})</span>` : "";
+
+    return `
+      <div class="rev-item">
+        <div class="rev-head">
+          <strong>Q${q.id}. <span style="font-size:0.76rem; color:var(--muted); font-weight:600;">Key: ${q.ans}</span>${noteHtml}</strong>
+          ${badge}
+        </div>
+        <div style="font-size:0.9rem;">${q.stem}</div>
+        <div class="rev-opts">
+          ${q.opts.map((o, idx) => {
+            const L = LETTERS[idx];
+            let cls = "rev-opt";
+            if (L === q.ans) cls += " key-ans";
+            else if (L === u && u !== q.ans) cls += " user-bad";
+            return `<div class="${cls}"><strong>${L}.</strong><span>${o}</span></div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".f-chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".f-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderReview(btn.dataset.f);
+  });
+});
+
+document.getElementById("retakeBtn").addEventListener("click", () => {
+  resetState();
+  resultsScreen.classList.add("hidden");
+  startScreen.classList.remove("hidden");
+  topSubText.textContent = "60 Qs • 240 Marks • +4/−1";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+initStaticUI();
+</script>
+</body>
+</html>
